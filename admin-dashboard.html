@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Perfect Laundry</title>
+    <link rel="stylesheet" href="admin_dashboard.css">
+    <!-- Chart.js library for dynamic charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Perfect Laundry</h2>
+                <p>Admin Panel</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin-dashboard.html" class="active"><span class="icon"><i class="fas fa-chart-pie"></i></span> Dashboard</a></li>
+                    <li><a href="manage_products.php"><span class="icon"><i class="fas fa-box"></i></span> Manage Products</a></li>
+                    <li><a href="visit_admin.html"><span class="icon"><i class="fas fa-shopping-cart"></i></span> Manage Orders</a></li>
+                    <li><a href="manage_customers.php"><span class="icon"><i class="fas fa-users"></i></span> Manage Customers</a></li>
+                    <li><a href="DeliveryAdmin.html"><span class="icon"><i class="fas fa-clock"></i></span> Delivery Status</a></li>
+                    <li><a href="manage_reviews.php"><span class="icon"><i class="fas fa-star"></i></span> Reviews</a></li>
+                    <li><a href="settings.html"><span class="icon"><i class="fas fa-cog"></i></span> Settings</a></li>
+                    <li><a href="login.html"><span class="icon"><i class="fas fa-sign-out-alt"></i></span> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Welcome, Admin!</h1>
+                <div class="logo-container">
+                    <div class="dashboard-logo">
+                        <i class="fas fa-tshirt"></i> Perfect Laundry
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-overview">
+                <h2>Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Sales</h3>
+                        <p class="stat-value">LKR 125,450.00</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Orders</h3>
+                        <p class="stat-value">1,567</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Customers</h3>
+                        <p class="stat-value">890</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="charts-and-gauges-grid">
+                <div class="charts-top-row">
+                    <div class="chart-card content-card">
+                        <div class="chart-header">
+                            <h2>Revenue Trend</h2>
+                            <span class="chart-value">23K</span>
+                        </div>
+                        <canvas id="revenueTrendChart"></canvas>
+                    </div>
+
+                    <div class="chart-card content-card">
+                        <div class="chart-header">
+                            <h2>Total Sales</h2>
+                            <span class="chart-value">LKR 10,643</span>
+                        </div>
+                        <canvas id="totalSalesBarChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="charts-bottom-row">
+                    <div class="gauge-card content-card">
+                        <h3>Successful Transaction</h3>
+                        <canvas id="successfulTransactionGauge"></canvas>
+                        <div class="gauge-labels">
+                            <span>131,432</span>
+                            <span>193,283</span>
+                        </div>
+                    </div>
+
+                    <div class="gauge-card content-card">
+                        <h3>Returning Customer Rate</h3>
+                        <canvas id="returningCustomerRateGauge"></canvas>
+                        <div class="gauge-labels">
+                            <span>20,053</span>
+                            <span>25,004</span>
+                        </div>
+                    </div>
+
+                    <div class="gauge-card content-card">
+                        <h3>Sales Target Completed</h3>
+                        <canvas id="salesTargetCompletedGauge"></canvas>
+                        <div class="gauge-labels">
+                            <span>9,872</span>
+                            <span>29,035</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="recent-orders content-card">
+                <h2>Recent Orders</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer Name</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                                <th>Order Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#00123</td>
+                                <td>Alice Johnson</td>
+                                <td>LKR 2000</td>
+                                <td><span class="status-pending">Pending</span></td>
+                                <td>2025-06-10</td>
+                                <td><a href="#" class="action-link">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>#00122</td>
+                                <td>Bob Williams</td>
+                                <td>LKR 7,500</td>
+                                <td><span class="status-completed">Completed</span></td>
+                                <td>2025-06-09</td>
+                                <td><a href="#" class="action-link">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>#00121</td>
+                                <td>Charlie Brown</td>
+                                <td>LKR 1,550</td>
+                                <td><span class="status-completed">Completed</span></td>
+                                <td>2025-06-08</td>
+                                <td><a href="#" class="action-link">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>#00120</td>
+                                <td>Diana Prince</td>
+                                <td>LKR 4500</td>
+                                <td><span class="status-completed">Completed</span></td>
+                                <td>2025-06-07</td>
+                                <td><a href="#" class="action-link">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>#00119</td>
+                                <td>Eve Adams</td>
+                                <td>LKR 1,200</td>
+                                <td><span class="status-cancelled">Cancelled</span></td>
+                                <td>2025-06-06</td>
+                                <td><a href="#" class="action-link">View</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Data for charts
+        const revenueData = {
+            labels: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+            datasets: [{
+                label: 'Revenue',
+                data: [20000, 25000, 18000, 30000, 22000, 28000, 26000],
+                fill: false,
+                borderColor: '#6FCF97', // Luminous green
+                tension: 0.4,
+                borderWidth: 3,
+                pointRadius: 5,
+                pointBackgroundColor: '#6FCF97',
+                pointBorderColor: '#FFF',
+                pointHoverRadius: 7,
+            }]
+        };
+
+        const totalSalesData = {
+            labels: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+            datasets: [{
+                label: 'Sales',
+                data: [1500, 2000, 1200, 2500, 1800, 2200, 1900],
+                backgroundColor: [
+                    '#2C7AA0', // Sky blue
+                    '#4AA3D1', // Light blue
+                    '#6FCF97', // Green
+                    '#2C7AA0',
+                    '#4AA3D1',
+                    '#6FCF97',
+                    '#2C7AA0'
+                ],
+                borderColor: 'transparent',
+                borderWidth: 1,
+                borderRadius: 5,
+            }]
+        };
+
+        // Helper function for donut chart creation
+        function createDonutChart(elementId, percentage, color) {
+            const ctx = document.getElementById(elementId).getContext('2d');
+            const remaining = 100 - percentage;
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [percentage, remaining],
+                        backgroundColor: [color, 'rgba(255, 255, 255, 0.1)'],
+                        borderColor: 'transparent',
+                        borderWidth: 0,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '80%',
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                        tooltip: {
+                            enabled: false,
+                        },
+                        beforeDraw: function(chart) {
+                            const width = chart.width,
+                                height = chart.height,
+                                ctx = chart.ctx;
+                            ctx.restore();
+                            const fontSize = (height / 110).toFixed(2);
+                            ctx.font = `${fontSize}em 'Poppins', sans-serif`;
+                            ctx.textBaseline = "middle";
+                            ctx.textAlign = "center";
+                            const text = `${percentage}%`;
+                            const textX = width / 2;
+                            const textY = height / 2;
+                            ctx.fillStyle = color;
+                            ctx.fillText(text, textX, textY);
+                            ctx.save();
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Charts on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Revenue Trend Line Chart
+            const revenueCtx = document.getElementById('revenueTrendChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: revenueData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                        title: {
+                            display: false,
+                        },
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false,
+                                drawBorder: false,
+                            },
+                            ticks: {
+                                color: '#94A3B8',
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(148, 163, 184, 0.1)',
+                                drawBorder: false,
+                            },
+                            ticks: {
+                                color: '#94A3B8',
+                                callback: function(value) {
+                                    if (value >= 1000) return value / 1000 + 'k';
+                                    return value;
+                                }
+                            }
+                        }
+                    },
+                    elements: {
+                        line: {
+                            tension: 0.4
+                        }
+                    }
+                }
+            });
+
+            // Total Sales Bar Chart
+            const salesCtx = document.getElementById('totalSalesBarChart').getContext('2d');
+            new Chart(salesCtx, {
+                type: 'bar',
+                data: totalSalesData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                        title: {
+                            display: false,
+                        },
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false,
+                                drawBorder: false,
+                            },
+                            ticks: {
+                                color: '#94A3B8',
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(148, 163, 184, 0.1)',
+                                drawBorder: false,
+                            },
+                            ticks: {
+                                color: '#94A3B8',
+                                callback: function(value) {
+                                    if (value >= 1000) return value / 1000 + 'k';
+                                    return value;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Donut Charts with theme colors
+            createDonutChart('successfulTransactionGauge', 68, '#6FCF97'); // Green
+            createDonutChart('returningCustomerRateGauge', 82, '#2C7AA0'); // Sky blue
+            createDonutChart('salesTargetCompletedGauge', 34, '#4AA3D1'); // Light blue
+        });
+    </script>
+</body>
+</html>

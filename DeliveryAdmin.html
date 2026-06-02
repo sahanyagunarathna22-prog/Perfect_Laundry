@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Laundry · Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Keep all your existing styles exactly the same */
+        :root {
+            --bg-dark: #0A1929;
+            --bg-dark-light: #102a41;
+            --luminous-green: #6FCF97;
+            --luminous-green-dark: #27AE60;
+            --text-light: #ffffff;
+            --text-muted: #94A3B8;
+            --gradient-green: linear-gradient(135deg, #6FCF97, #27AE60);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(145deg, #0A1929 0%, #102a41 50%, #1a3f5c 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        .dashboard-container { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 280px;
+            background: rgba(10, 38, 71, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 30px 0;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.3);
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .sidebar::-webkit-scrollbar { display: none; }
+        .sidebar-header { text-align: center; margin-bottom: 40px; padding: 0 25px; }
+        .sidebar-header h2 {
+            font-size: 26px;
+            background: var(--gradient-green);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .sidebar-header p { color: var(--text-muted); font-size: 14px; }
+        .sidebar-nav ul li { margin-bottom: 5px; }
+        .sidebar-nav ul li a {
+            display: flex;
+            align-items: center;
+            padding: 12px 25px;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            font-size: 15px;
+            font-weight: 500;
+            margin: 0 10px;
+            border-radius: 12px;
+        }
+        .sidebar-nav ul li a .icon { margin-right: 15px; width: 22px; text-align: center; color: var(--luminous-green); }
+        .sidebar-nav ul li a:hover, .sidebar-nav ul li a.active { background: var(--gradient-green); color: white; box-shadow: 0 10px 20px rgba(111, 207, 151, 0.3); }
+        .main-content { flex-grow: 1; padding: 30px; background: transparent; overflow-y: auto; }
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .main-header h1 {
+            font-size: 32px;
+            background: var(--gradient-green);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+        }
+        .dashboard-logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: white;
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        .dashboard-logo i { color: var(--luminous-green); margin-right: 10px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: rgba(16, 42, 65, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-green);
+        }
+        .stat-card:hover { transform: translateY(-7px); background: rgba(16, 42, 65, 0.8); }
+        .stat-info h3 { font-size: 16px; margin-bottom: 10px; color: var(--text-muted); font-weight: 400; }
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            background: var(--gradient-green);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-icon { font-size: 2.5rem; opacity: 0.6; color: var(--luminous-green); }
+        .card-panel {
+            background: rgba(16, 42, 65, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-panel h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient-green);
+        }
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+        .filter-bar input, .filter-bar select {
+            background: rgba(16, 42, 65, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            padding: 10px 18px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+        .filter-bar input { min-width: 250px; }
+        .filter-bar input::placeholder { color: var(--text-muted); }
+        .btn-sm {
+            background: rgba(111, 207, 151, 0.2);
+            border: 1px solid var(--luminous-green);
+            color: var(--luminous-green);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        .btn-sm:hover { background: var(--luminous-green); color: white; transform: translateY(-2px); }
+        .btn-danger { background: rgba(239, 68, 68, 0.2); border-color: #EF4444; color: #EF4444; }
+        .btn-danger:hover { background: #EF4444; color: white; }
+        .btn-primary {
+            background: var(--gradient-green);
+            border: none;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(111, 207, 151, 0.4); }
+        .report-filters {
+            background: rgba(16, 42, 65, 0.5);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        .report-filters .form-group { margin-bottom: 0; }
+        .report-filters label { font-size: 12px; margin-bottom: 5px; display: block; color: var(--text-muted); }
+        .report-filters input, .report-filters select {
+            background: rgba(0, 25, 45, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            padding: 10px 16px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+        .report-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .report-btn {
+            background: rgba(111, 207, 151, 0.15);
+            border: 1px solid var(--luminous-green);
+            color: var(--luminous-green);
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+        .report-btn:hover, .report-btn.active { background: var(--gradient-green); color: white; transform: translateY(-2px); }
+        .export-btn { background: rgba(52, 152, 219, 0.15); border-color: #3498db; color: #3498db; }
+        .export-btn:hover { background: #3498db; color: white; }
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .summary-card {
+            background: linear-gradient(135deg, rgba(111,207,151,0.1), rgba(111,207,151,0.05));
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(111,207,151,0.2);
+        }
+        .summary-card .summary-label { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+        .summary-card .summary-value {
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-green);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .table-responsive { overflow-x: auto; border-radius: 16px; }
+        table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        table th, table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        table th { background: rgba(10, 38, 71, 0.5); color: var(--luminous-green); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
+        table td { color: #e6f0fa; font-size: 14px; }
+        table tr:hover td { background: rgba(255, 255, 255, 0.05); }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 110px;
+        }
+        .status-pending { background: rgba(245, 158, 11, 0.2); color: #F59E0B; }
+        .status-confirmed { background: rgba(111, 207, 151, 0.2); color: var(--luminous-green); }
+        .status-progress { background: rgba(52, 152, 219, 0.2); color: #3498db; }
+        .status-delivered { background: rgba(46, 204, 113, 0.2); color: #2ecc71; }
+        .status-cancelled { background: rgba(239, 68, 68, 0.2); color: #EF4444; }
+        .action-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: linear-gradient(145deg, #102c40, #0b1f30);
+            border-radius: 28px;
+            padding: 35px;
+            max-width: 650px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(111, 207, 151, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(111, 207, 151, 0.3);
+        }
+        .modal-header h3 {
+            font-size: 26px;
+            margin: 0;
+            background: var(--gradient-green);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .close-modal {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-modal:hover { background: var(--luminous-green); transform: rotate(90deg); }
+        .order-details-container { display: flex; flex-direction: column; gap: 20px; }
+        .detail-section { background: rgba(0, 0, 0, 0.3); border-radius: 16px; padding: 20px; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .detail-section h4 { font-size: 18px; margin-bottom: 15px; color: var(--luminous-green); display: flex; align-items: center; gap: 10px; }
+        .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .detail-item { display: flex; flex-direction: column; gap: 5px; }
+        .detail-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .detail-value { font-size: 16px; font-weight: 500; color: white; word-break: break-word; }
+        .detail-value.highlight { color: var(--luminous-green); font-size: 20px; font-weight: 700; }
+        .items-list { margin-top: 10px; }
+        .item-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .item-card:hover { background: rgba(111, 207, 151, 0.1); transform: translateX(5px); }
+        .item-name { font-weight: 500; }
+        .item-service { font-size: 12px; color: var(--luminous-green); }
+        .item-quantity { background: rgba(111, 207, 151, 0.2); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            background: rgba(0, 25, 45, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            padding: 12px 18px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--luminous-green); box-shadow: 0 0 0 2px rgba(111, 207, 151, 0.2); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .status-select {
+            background: rgba(18, 43, 63, 0.9);
+            border: 1px solid #2a6382;
+            border-radius: 40px;
+            padding: 6px 12px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        @media print {
+            .sidebar, .main-header, .report-buttons, .filter-bar, .report-filters, .action-btns, .btn-sm, .btn-primary {
+                display: none !important;
+            }
+            .main-content { padding: 0; margin: 0; }
+            .card-panel { break-inside: avoid; page-break-inside: avoid; }
+            body { background: white; color: black; }
+            table { font-size: 10px; }
+        }
+        @media (max-width: 768px) {
+            .dashboard-container { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; }
+            .sidebar-nav ul { display: flex; flex-wrap: wrap; justify-content: center; }
+            .main-content { padding: 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .detail-grid { grid-template-columns: 1fr; }
+            .filter-bar input { min-width: 100%; }
+            .report-filters { flex-direction: column; align-items: stretch; }
+        }
+        @media print {
+            .print-hide { display: none !important; }
+            .print-only { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Perfect Laundry</h2>
+                <p>Admin Panel</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin-dashboard.html"><span class="icon"><i class="fas fa-chart-pie"></i></span> Dashboard</a></li>
+                    <li><a href="manage_products.php"><span class="icon"><i class="fas fa-box"></i></span> Manage Products</a></li>
+                    <li><a href="visit_admin.html"><span class="icon"><i class="fas fa-shopping-cart"></i></span> Manage Orders</a></li>
+                    <li><a href="manage_customers.php"><span class="icon"><i class="fas fa-users"></i></span> Manage Customers</a></li>
+                    <li><a href="DeliveryAdmin.html" class="active"><span class="icon"><i class="fas fa-clock"></i></span> Delivery Status</a></li>
+                    <li><a href="manage_reviews.php"><span class="icon"><i class="fas fa-star"></i></span> Reviews</a></li>
+                    <li><a href="settings.php"><span class="icon"><i class="fas fa-cog"></i></span> Settings</a></li>
+                    <li><a href="login.html"><span class="icon"><i class="fas fa-sign-out-alt"></i></span> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Welcome, Admin!</h1>
+                <div class="logo-container">
+                    <div class="dashboard-logo">
+                        <i class="fas fa-tshirt"></i> Perfect Laundry
+                    </div>
+                </div>
+            </header>
+
+            <div id="dashboardSection">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info"><h3>Total Orders</h3><span class="stat-number" id="totalOrders">0</span></div>
+                        <i class="fas fa-boxes stat-icon"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info"><h3>Pending Review</h3><span class="stat-number" id="pendingOrders">0</span></div>
+                        <i class="fas fa-clock stat-icon"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info"><h3>Price Confirmed</h3><span class="stat-number" id="confirmedOrders">0</span></div>
+                        <i class="fas fa-check-circle stat-icon"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info"><h3>Ready for Delivery</h3><span class="stat-number" id="readyOrders">0</span></div>
+                        <i class="fas fa-truck stat-icon"></i>
+                    </div>
+                </div>
+                <div class="card-panel">
+                    <h3><i class="fas fa-history"></i> Recent Orders <span style="font-size:12px; color:#6FCF97;">(Excluding Store Visit)</span></h3>
+                    <div class="table-responsive">
+                        <table id="recentOrdersTable">
+                            <thead><tr><th>Order ID</th><th>Customer</th><th>Phone</th><th>Service</th><th>Delivery</th><th>Items</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ordersSection" style="display: none;">
+                <div class="section-title"><i class="fas fa-list"></i> All Orders</div>
+                <div class="filter-bar">
+                    <input type="text" id="searchOrder" placeholder="🔍 Search by Order ID / Customer">
+                    <select id="filterStatus">
+                        <option value="all">All Status</option>
+                        <option value="Pending Review">Pending Review</option>
+                        <option value="Price Confirmed">Price Confirmed</option>
+                        <option value="Ready for Delivery">Ready for Delivery</option>
+                        <option value="Out for Delivery">Out for Delivery</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                    <button class="btn-sm" onclick="fetchAllOrders()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+                <div class="card-panel">
+                    <div class="table-responsive"><table id="allOrdersTable"><thead><tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Phone</th><th>Address</th><th>Service</th><th>Delivery</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+                </div>
+            </div>
+
+            <div id="deliverySection" style="display: block;">
+                <div class="section-title"><i class="fas fa-truck"></i> Delivery Management</div>
+                
+                <div class="filter-bar">
+                    <input type="text" id="searchDelivery" placeholder="🔍 Search by Order ID / Customer Name" style="min-width: 300px;">
+                    <button class="btn-sm" id="searchDeliveryBtn"><i class="fas fa-search"></i> Search</button>
+                    <button class="btn-sm" id="clearDeliveryBtn"><i class="fas fa-times"></i> Clear</button>
+                    <button class="btn-sm" onclick="fetchAllOrders()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+                
+                <div class="card-panel">
+                    <h3><i class="fas fa-list"></i> Delivery Orders <span style="font-size:12px; color:#6FCF97;">(Excluding Store Visit orders)</span></h3>
+                    <div class="table-responsive"><table id="deliveryTable"><thead><tr><th>Order ID</th><th>Customer</th><th>Address</th><th>Delivery Charge</th><th>Current Status</th><th>Update Status</th><th>Expected Return</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+                </div>
+
+                <div class="card-panel" style="margin-top: 30px;">
+                    <h3><i class="fas fa-chart-line"></i> Delivery Reports & Analytics</h3>
+                    
+                    <div class="report-buttons">
+                        <button class="report-btn active" onclick="switchReportType('delivery_summary')"><i class="fas fa-chart-bar"></i> Delivery Summary</button>
+                        <button class="report-btn" onclick="switchReportType('delivery_performance')"><i class="fas fa-tachometer-alt"></i> Performance</button>
+                        <button class="report-btn" onclick="switchReportType('revenue_report')"><i class="fas fa-money-bill-wave"></i> Revenue Report</button>
+                        <button class="report-btn" onclick="switchReportType('delivery_timeline')"><i class="fas fa-calendar-alt"></i> Timeline</button>
+                        <button class="report-btn export-btn" onclick="exportReportToCSV()"><i class="fas fa-download"></i> Export CSV</button>
+                        <button class="report-btn export-btn" onclick="printBeautifulReport()"><i class="fas fa-print"></i> Print / PDF</button>
+                    </div>
+                    
+                    <div class="report-filters">
+                        <div class="form-group"><label>Start Date</label><input type="date" id="reportStartDate"></div>
+                        <div class="form-group"><label>End Date</label><input type="date" id="reportEndDate"></div>
+                        <button class="btn-primary" onclick="generateDeliveryReport()"><i class="fas fa-search"></i> Generate Report</button>
+                        <button class="btn-sm" onclick="clearReportFilters()"><i class="fas fa-eraser"></i> Clear</button>
+                    </div>
+                    
+                    <div id="reportSummary" class="summary-cards"></div>
+                    
+                    <div class="table-responsive">
+                        <table id="reportTable">
+                            <thead id="reportHeader"></thead>
+                            <tbody id="reportBody"><tr><td colspan="10" style="text-align: center;">Select report type and click Generate</div></td></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="customersSection" style="display: none;">
+                <div class="section-title"><i class="fas fa-users"></i> Customer List</div>
+                <div class="card-panel">
+                    <div class="table-responsive"><table id="customersTable"><thead><tr><th>Customer Name</th><th>Phone</th><th>Email</th><th>Total Orders</th><th>Total Spent</th><th>Last Order</th></tr></thead><tbody></tbody></table></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="editModal" class="modal"><div class="modal-content"><div class="modal-header"><h3><i class="fas fa-edit"></i> Edit Order - <span id="modalOrderId"></span></h3><button class="close-modal" onclick="closeEditModal()">&times;</button></div><form id="editForm"><input type="hidden" id="editOrderId"><div class="form-row"><div class="form-group"><label>Weight (kg)</label><input type="number" id="editWeight" step="0.1"></div><div class="form-group"><label>Package Price (LKR)</label><input type="number" id="editPackagePrice" step="0.01"></div></div><div class="form-row"><div class="form-group"><label>Delivery Charge (LKR)</label><input type="number" id="editDeliveryCharge" step="0.01"></div><div class="form-group"><label>Total Price (LKR)</label><input type="number" id="editTotalPrice" step="0.01" readonly></div></div><div class="form-row"><div class="form-group"><label>Expected Return Date</label><input type="date" id="editExpectedReturnDate"></div><div class="form-group"><label>Actual Return Date</label><input type="date" id="editActualReturnDate"></div></div><div class="form-group"><label>Status</label><select id="editStatus"><option value="Pending Review">Pending Review</option><option value="Price Confirmed">Price Confirmed</option><option value="Ready for Delivery">Ready for Delivery</option><option value="Out for Delivery">Out for Delivery</option><option value="Delivered">Delivered</option><option value="Cancelled">Cancelled</option></select></div><div class="modal-buttons"><button type="button" class="btn-sm" onclick="closeEditModal()">Cancel</button><button type="submit" class="btn-primary">Update Order</button></div></form></div></div>
+
+    <div id="viewModal" class="modal"><div class="modal-content" style="max-width: 700px;"><div class="modal-header"><h3><i class="fas fa-eye"></i> Order Details - <span id="viewOrderId"></span></h3><button class="close-modal" onclick="closeViewModal()">&times;</button></div><div id="viewOrderContent"></div></div></div>
+
+<script>
+let allOrders = [];
+let currentFilter = 'all';
+let currentSearch = '';
+let deliverySearchTerm = '';
+let currentReportData = [];
+let currentReportType = 'delivery_summary';
+const API_BASE = './';
+
+function checkAdminLogin() {
+    const user = localStorage.getItem('perfect_laundry_user');
+    if (!user) { window.location.href = 'login.html'; return false; }
+    const userData = JSON.parse(user);
+    if (userData.role !== 'Admin') { alert('Access denied.'); window.location.href = 'login.html'; return false; }
+    return true;
+}
+
+// ========== FIXED: fetchOrderById with better error handling ==========
+async function fetchOrderById(orderId) {
+    try {
+        console.log('Fetching order:', orderId);
+        const response = await fetch(`${API_BASE}get_orders.php?order_id=${orderId}`);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log('Order data received:', data);
+        
+        if (data.success && data.order) {
+            return data.order;
+        } else {
+            console.error('Order not found:', data.error);
+            return null;
+        }
+    } catch (error) { 
+        console.error('Error fetching order:', error); 
+        return null; 
+    }
+}
+
+async function fetchAllOrders() {
+    try {
+        const response = await fetch(`${API_BASE}get_orders.php`);
+        const data = await response.json();
+        if (data.success) { allOrders = data.orders; applyFiltersAndRender(); }
+    } catch (error) { console.error('Error fetching orders:', error); }
+}
+
+function applyFiltersAndRender() {
+    let filtered = [...allOrders];
+    if (currentFilter !== 'all') filtered = filtered.filter(o => o.status === currentFilter);
+    if (currentSearch) filtered = filtered.filter(o => o.order_id.toLowerCase().includes(currentSearch.toLowerCase()) || o.customer_name.toLowerCase().includes(currentSearch.toLowerCase()));
+    renderAllOrders(filtered);
+    renderDeliveryTable(allOrders);
+}
+
+function filterDeliveryOrders() {
+    const searchInput = document.getElementById('searchDelivery');
+    if (searchInput) { deliverySearchTerm = searchInput.value.trim(); renderDeliveryTable(allOrders); }
+}
+
+function clearDeliverySearch() {
+    const searchInput = document.getElementById('searchDelivery');
+    if (searchInput) { searchInput.value = ''; deliverySearchTerm = ''; renderDeliveryTable(allOrders); }
+}
+
+// RENDER DELIVERY TABLE - EXCLUDES VISIT ORDERS
+function renderDeliveryTable(orders) {
+    const tbody = document.querySelector('#deliveryTable tbody');
+    if (!tbody) return;
+    
+    let deliveryOrders = orders.filter(o => o.delivery_option !== 'visit');
+    
+    if (deliverySearchTerm && deliverySearchTerm.trim() !== '') {
+        const searchLower = deliverySearchTerm.toLowerCase().trim();
+        deliveryOrders = deliveryOrders.filter(o => 
+            o.order_id.toLowerCase().includes(searchLower) ||
+            (o.customer_name && o.customer_name.toLowerCase().includes(searchLower)) ||
+            (o.phone && o.phone.toLowerCase().includes(searchLower))
+        );
+    }
+    
+    if (deliveryOrders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center;">No orders found${deliverySearchTerm ? ` matching "${deliverySearchTerm}"` : ''}</div></tr>`;
+        return;
+    }
+    
+    tbody.innerHTML = deliveryOrders.map(order => {
+        const isPickupOnly = order.delivery_option === 'pickup_only';
+        const isVisit = order.delivery_option === 'visit';
+        const disableStatus = isPickupOnly || isVisit;
+        const noteText = isPickupOnly ? '(Pickup Only)' : (isVisit ? '(Store Visit)' : '');
+        
+        return `
+        <tr>
+            <td><strong>${escapeHtml(order.order_id)}</strong></div></td>
+            <td>${escapeHtml(order.customer_name)}</div></div></td>
+            <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis;" title="${escapeHtml(order.address || 'N/A')}">${order.address ? order.address.substring(0, 50) + (order.address.length > 50 ? '...' : '') : 'N/A'}</div></div></td>
+            <td>${order.delivery_charge ? 'LKR ' + parseFloat(order.delivery_charge).toLocaleString() : '—'}</div></div></td>
+            <td><span class="status-badge ${getStatusClass(order.status)}">${order.status}</span></div></div></td>
+            <td>
+                <select id="status_${order.order_id}" class="status-select" ${disableStatus ? 'disabled' : ''}>
+                    <option value="Pending Review" ${order.status === 'Pending Review' ? 'selected' : ''}>Pending Review</option>
+                    <option value="Price Confirmed" ${order.status === 'Price Confirmed' ? 'selected' : ''}>Price Confirmed</option>
+                    <option value="Ready for Delivery" ${order.status === 'Ready for Delivery' ? 'selected' : ''}>Ready for Delivery</option>
+                    <option value="Out for Delivery" ${order.status === 'Out for Delivery' ? 'selected' : ''}>Out for Delivery</option>
+                    <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                    <option value="Cancelled" ${order.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                </select>
+                ${noteText ? `<small style="color:#F59E0B; margin-left:8px;">${noteText}</small>` : ''}
+             </div>
+            <td><input type="date" id="return_${order.order_id}" value="${order.expected_return_date || ''}" style="background:#122b3f; border:1px solid #2a6382; border-radius:40px; padding:6px;" ${disableStatus ? 'disabled' : ''}></div></div></td>
+            <td><button class="btn-sm" onclick="updateDeliveryStatus('${order.order_id}')" ${disableStatus ? 'disabled style="opacity:0.5;"' : ''}><i class="fas fa-save"></i> Update</button></div></div></td>
+        </tr>
+        `;
+    }).join('');
+}
+
+async function updateDeliveryStatus(orderId) {
+    const statusSelect = document.getElementById(`status_${orderId}`);
+    const returnDate = document.getElementById(`return_${orderId}`).value;
+    if (statusSelect.disabled) { 
+        alert('This order type cannot be updated from Delivery Management.'); 
+        return; 
+    }
+    await updateOrder(orderId, { status: statusSelect.value, expected_return_date: returnDate });
+}
+
+async function updateOrder(orderId, data) {
+    try {
+        const response = await fetch(`${API_BASE}update_order.php`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: orderId, ...data }) });
+        const result = await response.json();
+        if (result.success) { alert('✅ Order updated successfully!'); refreshAllData(); generateDeliveryReport(); } 
+        else { alert('Error: ' + result.error); }
+    } catch (error) { alert('Error updating order'); }
+}
+
+async function deleteOrder(orderId) {
+    if (confirm(`Delete order ${orderId}?`)) {
+        try {
+            const response = await fetch(`${API_BASE}delete_order.php`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order_id: orderId }) });
+            const data = await response.json();
+            if (data.success) { alert('✅ Order deleted'); refreshAllData(); } 
+            else { alert('Error: ' + data.error); }
+        } catch (error) { alert('Error deleting order'); }
+    }
+}
+
+// ========== FIXED: openEditModal with better error handling ==========
+async function openEditModal(orderId) {
+    try {
+        console.log('Opening edit modal for order:', orderId);
+        document.getElementById('modalOrderId').innerText = orderId;
+        document.getElementById('editModal').style.display = 'flex';
+        
+        const order = await fetchOrderById(orderId);
+        
+        if (!order) { 
+            alert(`Order ${orderId} not found. Please check if the order exists.`);
+            closeEditModal(); 
+            return; 
+        }
+        
+        console.log('Order loaded for edit:', order);
+        
+        document.getElementById('editOrderId').value = order.order_id;
+        document.getElementById('editWeight').value = order.weight || '';
+        document.getElementById('editPackagePrice').value = order.package_price || 0;
+        document.getElementById('editDeliveryCharge').value = order.delivery_charge || 0;
+        document.getElementById('editStatus').value = order.status;
+        document.getElementById('editExpectedReturnDate').value = order.expected_return_date || '';
+        document.getElementById('editActualReturnDate').value = order.actual_return_date || '';
+        
+        calculateEditTotal();
+    } catch (error) { 
+        console.error('Error opening edit modal:', error);
+        alert('Failed to load order details. Please try again.'); 
+        closeEditModal(); 
+    }
+}
+
+function calculateEditTotal() {
+    const packagePrice = parseFloat(document.getElementById('editPackagePrice').value) || 0;
+    const deliveryCharge = parseFloat(document.getElementById('editDeliveryCharge').value) || 0;
+    document.getElementById('editTotalPrice').value = (packagePrice + deliveryCharge).toFixed(2);
+}
+
+function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
+function closeViewModal() { document.getElementById('viewModal').style.display = 'none'; }
+
+// ========== FIXED: viewOrder with better error handling ==========
+async function viewOrder(orderId) {
+    try {
+        console.log('Viewing order:', orderId);
+        const order = await fetchOrderById(orderId);
+        
+        if (!order) { 
+            alert(`Order ${orderId} not found.`); 
+            return; 
+        }
+        
+        document.getElementById('viewOrderId').innerText = orderId;
+        
+        const formatPrice = (price) => price ? `LKR ${parseFloat(price).toLocaleString('en-LK', {minimumFractionDigits: 2})}` : 'Not set';
+        
+        const itemsHtml = order.items && order.items.length ? `
+            <div class="detail-section">
+                <h4><i class="fas fa-tshirt"></i> Order Items</h4>
+                <div class="items-list">
+                    ${order.items.map(item => `
+                        <div class="item-card">
+                            <div>
+                                <div class="item-name">${escapeHtml(item.item_name)}</div>
+                                <div class="item-service">${escapeHtml(item.service_type)}</div>
+                            </div>
+                            <div class="item-quantity">x ${item.quantity}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        ` : '';
+        
+        document.getElementById('viewOrderContent').innerHTML = `
+            <div class="order-details-container">
+                <div class="detail-section">
+                    <h4><i class="fas fa-user"></i> Customer Information</h4>
+                    <div class="detail-grid">
+                        <div class="detail-item"><span class="detail-label">Customer Name</span><span class="detail-value">${escapeHtml(order.customer_name)}</span></div>
+                        <div class="detail-item"><span class="detail-label">Phone Number</span><span class="detail-value">${order.phone}</span></div>
+                        <div class="detail-item"><span class="detail-label">Email Address</span><span class="detail-value">${order.email || 'N/A'}</span></div>
+                        <div class="detail-item"><span class="detail-label">Delivery Address</span><span class="detail-value">${order.address || 'N/A'}</span></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-truck"></i> Order Details</h4>
+                    <div class="detail-grid">
+                        <div class="detail-item"><span class="detail-label">Service Speed</span><span class="detail-value">${order.service_speed === 'express' ? '⚡ Express' : '📦 Normal'}</span></div>
+                        <div class="detail-item"><span class="detail-label">Delivery Option</span><span class="detail-value">${order.delivery_option === 'pickup_only' ? 'Pickup Only' : order.delivery_option === 'delivery_only' ? 'Delivery Only' : order.delivery_option === 'both' ? 'Both' : 'Store Visit'}</span></div>
+                        <div class="detail-item"><span class="detail-label">Total Items</span><span class="detail-value">${order.total_items || 0} items</span></div>
+                        <div class="detail-item"><span class="detail-label">Weight</span><span class="detail-value">${order.weight ? order.weight + ' kg' : 'Not set'}</span></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-chart-line"></i> Pricing Summary</h4>
+                    <div class="detail-grid">
+                        <div class="detail-item"><span class="detail-label">Package Price</span><span class="detail-value">${formatPrice(order.package_price)}</span></div>
+                        <div class="detail-item"><span class="detail-label">Delivery Charge</span><span class="detail-value">${formatPrice(order.delivery_charge)}</span></div>
+                        <div class="detail-item"><span class="detail-label">Total Price</span><span class="detail-value highlight">${order.total_price ? formatPrice(order.total_price) : 'Pending'}</span></div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4><i class="fas fa-calendar"></i> Timeline</h4>
+                    <div class="detail-grid">
+                        <div class="detail-item"><span class="detail-label">Order Status</span><span class="detail-value"><span class="status-badge ${getStatusClass(order.status)}">${order.status}</span></span></div>
+                        <div class="detail-item"><span class="detail-label">Expected Return</span><span class="detail-value">${order.expected_return_date || 'Not set'}</span></div>
+                        <div class="detail-item"><span class="detail-label">Actual Return</span><span class="detail-value">${order.actual_return_date || 'Not set'}</span></div>
+                        <div class="detail-item"><span class="detail-label">Created Date</span><span class="detail-value">${new Date(order.created_at).toLocaleString()}</span></div>
+                    </div>
+                </div>
+                
+                ${itemsHtml}
+            </div>
+        `;
+        document.getElementById('viewModal').style.display = 'flex';
+    } catch (error) { 
+        console.error('Error fetching order details:', error);
+        alert('Error fetching order details'); 
+    }
+}
+
+// FETCH STATS - EXCLUDES VISIT ORDERS FROM COUNTS AND RECENT ORDERS
+async function fetchStats() {
+    try {
+        const response = await fetch(`${API_BASE}admin_stats.php`);
+        const data = await response.json();
+        if (data.success && data.recent_orders) {
+            const filteredOrders = data.recent_orders.filter(order => order.delivery_option !== 'visit');
+            
+            const total = filteredOrders.length;
+            const pending = filteredOrders.filter(o => o.status === 'Pending Review').length;
+            const confirmed = filteredOrders.filter(o => o.status === 'Price Confirmed').length;
+            const ready = filteredOrders.filter(o => o.status === 'Ready for Delivery' || o.status === 'Out for Delivery').length;
+            
+            document.getElementById('totalOrders').innerText = total;
+            document.getElementById('pendingOrders').innerText = pending;
+            document.getElementById('confirmedOrders').innerText = confirmed;
+            document.getElementById('readyOrders').innerText = ready;
+            
+            const tbody = document.querySelector('#recentOrdersTable tbody');
+            if (tbody) {
+                tbody.innerHTML = filteredOrders.map(order => `
+                    <tr>
+                        <td><strong>${escapeHtml(order.order_id)}</strong></td>
+                        <td>${escapeHtml(order.customer_name)}</div></td>
+                        <td>${order.phone}</div></td>
+                        <td>${order.service_speed === 'express' ? '⚡ Express' : '📦 Normal'}</div></td>
+                        <td>${order.delivery_option === 'pickup_only' ? 'Pickup Only' : order.delivery_option === 'delivery_only' ? 'Delivery Only' : order.delivery_option === 'both' ? 'Both' : 'Store Visit'}</div></td>
+                        <td>${order.total_items || 0} items</div></td>
+                        <td><span class="status-badge ${getStatusClass(order.status)}">${order.status}</span></div></td>
+                        <td class="action-btns">
+                            <button class="btn-sm" onclick="openEditModal('${order.order_id}')"><i class="fas fa-edit"></i> Edit</button>
+                            <button class="btn-sm btn-danger" onclick="deleteOrder('${order.order_id}')"><i class="fas fa-trash"></i> Delete</button>
+                            <button class="btn-sm" onclick="viewOrder('${order.order_id}')"><i class="fas fa-eye"></i> View</button>
+                         </div>
+                    </tr>
+                `).join('');
+            }
+        }
+    } catch (error) { 
+        console.error('Error fetching stats:', error); 
+    }
+}
+
+function getStatusClass(status) {
+    switch(status) {
+        case 'Pending Review': return 'status-pending';
+        case 'Price Confirmed': return 'status-confirmed';
+        case 'Ready for Delivery': return 'status-progress';
+        case 'Out for Delivery': return 'status-progress';
+        case 'Delivered': return 'status-delivered';
+        case 'Cancelled': return 'status-cancelled';
+        default: return 'status-pending';
+    }
+}
+
+function renderAllOrders(orders) {
+    const tbody = document.querySelector('#allOrdersTable tbody');
+    if (!tbody) return;
+    tbody.innerHTML = orders.map(order => `<tr><td><strong>${escapeHtml(order.order_id)}</strong></div><td>${order.created_at ? new Date(order.created_at).toLocaleDateString() : 'N/A'}</div><td>${escapeHtml(order.customer_name)}</div><td>${order.phone}</div><td style="max-width:200px; overflow:hidden; text-overflow:ellipsis;">${order.address || 'N/A'}</div><td>${order.service_speed === 'express' ? '⚡ Express' : '📦 Normal'}</div><td>${order.delivery_option === 'pickup_only' ? 'Pickup' : order.delivery_option === 'delivery_only' ? 'Delivery' : order.delivery_option === 'both' ? 'Both' : 'Visit'}</div><td>${order.total_items || 0}</div><td><strong>${order.total_price ? 'LKR ' + order.total_price : 'Pending'}</strong></div><td><span class="status-badge ${getStatusClass(order.status)}">${order.status}</span></div><td class="action-btns"><button class="btn-sm" onclick="openEditModal('${order.order_id}')"><i class="fas fa-edit"></i> Edit</button><button class="btn-sm btn-danger" onclick="deleteOrder('${order.order_id}')"><i class="fas fa-trash"></i> Delete</button><button class="btn-sm" onclick="viewOrder('${order.order_id}')"><i class="fas fa-eye"></i> View</button></div></tr>`).join('');
+}
+
+async function fetchCustomers() {
+    try {
+        const response = await fetch(`${API_BASE}customer_list.php`);
+        const data = await response.json();
+        if (data.success) {
+            const tbody = document.querySelector('#customersTable tbody');
+            if (tbody) tbody.innerHTML = data.customers.map(cust => `<tr><td><strong>${escapeHtml(cust.customer_name)}</strong></div><td>${cust.phone}</div><td>${cust.email || 'N/A'}</div><td>${cust.total_orders}</div><td>LKR ${cust.total_spent || 0}</div><td>${cust.last_order_date || 'N/A'}</div></td>`).join('');
+        }
+    } catch (error) { console.error('Error fetching customers:', error); }
+}
+
+function refreshAllData() { fetchStats(); fetchAllOrders(); fetchCustomers(); }
+
+function switchReportType(type) {
+    currentReportType = type;
+    document.querySelectorAll('.report-btn').forEach(btn => btn.classList.remove('active'));
+    if (type === 'delivery_summary') document.querySelectorAll('.report-btn')[0]?.classList.add('active');
+    else if (type === 'delivery_performance') document.querySelectorAll('.report-btn')[1]?.classList.add('active');
+    else if (type === 'revenue_report') document.querySelectorAll('.report-btn')[2]?.classList.add('active');
+    else if (type === 'delivery_timeline') document.querySelectorAll('.report-btn')[3]?.classList.add('active');
+    generateDeliveryReport();
+}
+
+function clearReportFilters() { document.getElementById('reportStartDate').value = ''; document.getElementById('reportEndDate').value = ''; generateDeliveryReport(); }
+
+async function generateDeliveryReport() {
+    const startDate = document.getElementById('reportStartDate').value;
+    const endDate = document.getElementById('reportEndDate').value;
+    const reportBody = document.getElementById('reportBody');
+    reportBody.innerHTML = `<td><td colspan="10" style="text-align: center;"><i class="fas fa-spinner fa-pulse"></i> Loading...</div><table>`;
+    try {
+        const response = await fetch(`${API_BASE}generate_delivery_report.php`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ report_type: currentReportType, start_date: startDate, end_date: endDate }) });
+        const result = await response.json();
+        if (result.success) { currentReportData = result.data; displayDeliveryReport(result); } 
+        else { reportBody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: #EF4444;">Error: ${result.error}</div></td>`; }
+    } catch (error) { reportBody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: #EF4444;">Failed to load report: ${error.message}</div></td>`; }
+}
+
+function displayDeliveryReport(result) {
+    const data = result.data;
+    const summary = result.summary || {};
+    const reportHeader = document.getElementById('reportHeader');
+    const reportBody = document.getElementById('reportBody');
+    const reportSummary = document.getElementById('reportSummary');
+    if (Object.keys(summary).length > 0) {
+        let summaryHtml = '';
+        for (const [key, value] of Object.entries(summary)) {
+            let displayValue = value, icon = 'fa-chart-line', label = key.replace(/_/g, ' ').toUpperCase();
+            if (key === 'total_deliveries') label = 'TOTAL DELIVERIES';
+            if (key === 'completed') label = 'COMPLETED';
+            if (key === 'in_progress') label = 'IN PROGRESS';
+            if (key === 'total_revenue') label = 'TOTAL REVENUE';
+            if (key === 'avg_distance') label = 'AVG DISTANCE';
+            if (key === 'total_orders') label = 'TOTAL ORDERS';
+            if (key.includes('revenue') || key.includes('price') || key.includes('charge')) { displayValue = 'LKR ' + parseFloat(value).toLocaleString('en-LK', {minimumFractionDigits: 2}); icon = 'fa-money-bill-wave'; }
+            else if (key.includes('distance')) { displayValue = parseFloat(value).toFixed(1) + ' km'; icon = 'fa-road'; }
+            else if (key.includes('avg')) { displayValue = parseFloat(value).toFixed(2); icon = 'fa-calculator'; }
+            summaryHtml += `<div class="summary-card"><div class="summary-label">${label}</div><div class="summary-value"><i class="fas ${icon}"></i> ${displayValue}</div></div>`;
+        }
+        reportSummary.innerHTML = summaryHtml;
+        reportSummary.style.display = 'grid';
+    } else { reportSummary.style.display = 'none'; }
+    if (!data || data.length === 0) { reportBody.innerHTML = `<tr><td colspan="10" style="text-align: center;">No data available</div></tr>`; return; }
+    let headers = [], rows = [];
+    switch (currentReportType) {
+        case 'delivery_summary': headers = ['Date', 'Total Deliveries', 'Completed', 'In Progress', 'Cancelled', 'Total Fees (LKR)', 'Avg Distance (km)']; rows = data.map(row => [row.date, row.total_deliveries || 0, row.completed || 0, row.in_progress || 0, row.cancelled || 0, parseFloat(row.total_fees || 0).toLocaleString(), row.avg_distance ? parseFloat(row.avg_distance).toFixed(1) : '0']); break;
+        case 'delivery_performance': headers = ['Delivery Option', 'Total Orders', 'Completed', 'Completion Rate %', 'Avg Delivery Charge (LKR)', 'Avg Distance (km)']; rows = data.map(row => [row.delivery_option === 'delivery_only' ? 'Delivery Only' : 'Both Ways', row.total_orders || 0, row.completed || 0, row.completion_rate || 0, parseFloat(row.avg_charge || 0).toLocaleString(), row.avg_distance ? parseFloat(row.avg_distance).toFixed(1) : '0']); break;
+        case 'revenue_report': headers = ['Order ID', 'Customer', 'Date', 'Delivery Option', 'Delivery Charge', 'Package Price', 'Total', 'Status']; rows = data.map(row => [row.order_id, row.customer_name, row.created_at, row.delivery_option === 'delivery_only' ? 'Delivery Only' : 'Both', 'LKR ' + parseFloat(row.delivery_charge || 0).toLocaleString(), 'LKR ' + parseFloat(row.package_price || 0).toLocaleString(), 'LKR ' + parseFloat(row.total_price || 0).toLocaleString(), row.status]); break;
+        case 'delivery_timeline': headers = ['Date', 'Total Orders', 'In Progress', 'Delivered', 'Cancelled']; rows = data.map(row => [row.date, row.total_orders || 0, row.pending || 0, row.delivered || 0, row.cancelled || 0]); break;
+        default: headers = Object.keys(data[0]); rows = data.map(row => Object.values(row));
+    }
+    reportHeader.innerHTML = `<tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>`;
+    reportBody.innerHTML = rows.map(row => `<tr>${row.map(cell => `<td>${cell !== undefined && cell !== null ? cell : '—'}</td>`).join('')}</tr>`).join('');
+}
+
+function exportReportToCSV() { if (!currentReportData || currentReportData.length === 0) { alert('No data to export'); return; } let headers = [], rows = []; switch (currentReportType) { case 'delivery_summary': headers = ['Date','Total Deliveries','Completed','In Progress','Cancelled','Total Fees','Avg Distance']; rows = currentReportData.map(row => [row.date,row.total_deliveries,row.completed,row.in_progress,row.cancelled,row.total_fees,row.avg_distance]); break; case 'delivery_performance': headers = ['Delivery Option','Total Orders','Completed','Completion Rate','Avg Delivery Charge','Avg Distance']; rows = currentReportData.map(row => [row.delivery_option,row.total_orders,row.completed,row.completion_rate,row.avg_charge,row.avg_distance]); break; case 'revenue_report': headers = ['Order ID','Customer','Date','Delivery Option','Delivery Charge','Package Price','Total','Status']; rows = currentReportData.map(row => [row.order_id,row.customer_name,row.created_at,row.delivery_option,row.delivery_charge,row.package_price,row.total_price,row.status]); break; case 'delivery_timeline': headers = ['Date','Total Orders','In Progress','Delivered','Cancelled']; rows = currentReportData.map(row => [row.date,row.total_orders,row.pending,row.delivered,row.cancelled]); break; } const csvContent = [headers.join(','), ...rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))].join('\n'); const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' }); const link = document.createElement('a'); const url = URL.createObjectURL(blob); link.href = url; link.setAttribute('download', `${currentReportType}_${new Date().toISOString().slice(0, 19)}.csv`); document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url); }
+
+function printBeautifulReport() { const startDate = document.getElementById('reportStartDate').value; const endDate = document.getElementById('reportEndDate').value; const reportTitle = document.querySelector('.report-btn.active')?.innerText || 'Delivery Report'; const tableHTML = document.getElementById('reportTable').outerHTML; const currentDate = new Date().toLocaleString(); let summaryCardsHTML = ''; const summaryCards = document.querySelectorAll('.summary-card'); if (summaryCards.length > 0) { summaryCards.forEach(card => { summaryCardsHTML += card.outerHTML; }); } else { summaryCardsHTML = '<div class="summary-card-print"><div class="label">No Data</div><div class="value">0</div></div>'; } const printWindow = window.open('', '_blank'); printWindow.document.write(`<!DOCTYPE html><html><head><title>Perfect Laundry - Delivery Report</title><meta charset="UTF-8"><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'Arial',sans-serif;padding:40px;color:#333;background:white;}.report-container{max-width:1200px;margin:0 auto;}.report-header{text-align:center;margin-bottom:30px;padding-bottom:20px;border-bottom:3px solid #27AE60;}.report-header .logo{font-size:32px;font-weight:800;color:#27AE60;margin-bottom:10px;}.report-header .logo span{color:#2C7AA0;}.report-header h1{font-size:24px;color:#1A2F3F;margin:10px 0;}.report-header .report-type{background:#27AE60;color:white;padding:6px 20px;border-radius:30px;display:inline-block;font-size:14px;margin:10px 0;}.report-header .date-range{color:#666;font-size:12px;margin-top:10px;}.report-header .generated-date{color:#999;font-size:11px;margin-top:5px;}.company-info{text-align:center;margin-bottom:25px;padding:15px;background:#f8f9fa;border-radius:10px;}.company-info p{margin:5px 0;font-size:12px;color:#555;}.summary-title{font-size:16px;font-weight:600;color:#27AE60;margin-bottom:15px;border-left:4px solid #27AE60;padding-left:12px;}.summary-cards-print{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:20px;}.summary-card-print{flex:1;min-width:150px;background:linear-gradient(135deg,#f8f9fa,#e9ecef);border-radius:12px;padding:15px;text-align:center;border:1px solid #dee2e6;}.summary-card-print .label{font-size:11px;text-transform:uppercase;color:#666;margin-bottom:8px;letter-spacing:1px;}.summary-card-print .value{font-size:28px;font-weight:bold;color:#27AE60;}.data-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:12px;}.data-table th{background:#27AE60;color:white;padding:12px 10px;text-align:left;font-weight:600;text-transform:uppercase;font-size:11px;border:1px solid #1f8f4c;}.data-table td{padding:10px;border:1px solid #ddd;color:#333;}.data-table tr:nth-child(even) td{background:#f9f9f9;}.report-footer{margin-top:40px;padding-top:20px;border-top:1px solid #ddd;font-size:10px;color:#999;text-align:center;}.signature-section{display:flex;justify-content:space-between;margin-top:30px;padding-top:20px;}.signature-section div{text-align:center;width:200px;}.signature-section hr{margin-top:30px;border:none;border-top:1px solid #999;}.signature-section p{margin-top:8px;font-size:10px;color:#666;}@media print{body{padding:0;margin:0;}}</style></head><body><div class="report-container"><div class="report-header"><div class="logo">Perfect<span>Laundry</span></div><h1>Delivery Performance Report</h1><div class="report-type">${escapeHtml(reportTitle)}</div><div class="date-range">Period: ${startDate || 'All'} ${endDate ? 'to ' + endDate : ''}</div><div class="generated-date">Generated on: ${currentDate}</div></div><div class="company-info"><p>📍 Pallikkudawa, Tangalle, Sri Lanka</p><p>📞 +94 77 123 4567 | ✉️ info@perfectlaundry.lk</p></div><div class="summary-section"><div class="summary-title">📊 Key Metrics Summary</div><div class="summary-cards-print">${summaryCardsHTML}</div></div><div class="summary-section"><div class="summary-title">📋 Detailed Report</div>${tableHTML.replace(/reportTable/g, 'dataTable').replace(/reportHeader/g, 'dataHeader').replace(/reportBody/g, 'dataBody')}</div><div class="report-footer"><p>Perfect Laundry - Quality Service You Can Trust</p><div class="signature-section"><div><hr><p>Generated By<br>Perfect Laundry System</p></div><div><hr><p>Authorized Signature<br>Admin</p></div><div><hr><p>Date<br>${new Date().toLocaleDateString()}</p></div></div></div></div><script>const table=document.getElementById('dataTable');if(table){table.classList.add('data-table');}<\/script></body></html>`); printWindow.document.close(); printWindow.print(); }
+
+function escapeHtml(text) { if (!text) return ''; const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
+
+function initNavigation() { const navLinks = document.querySelectorAll('.sidebar-nav a'); const sections = ['dashboard', 'orders', 'delivery', 'customers']; navLinks.forEach(link => { link.addEventListener('click', (e) => { const href = link.getAttribute('href'); if (href && href.includes('.html')) return; let section = null; const linkText = link.textContent.toLowerCase(); if (linkText.includes('dashboard')) section = 'dashboard'; else if (linkText.includes('orders')) section = 'orders'; else if (linkText.includes('delivery')) section = 'delivery'; else if (linkText.includes('customers')) section = 'customers'; if (section && sections.includes(section)) { e.preventDefault(); sections.forEach(s => { const el = document.getElementById(`${s}Section`); if (el) el.style.display = 'none'; }); const activeSection = document.getElementById(`${section}Section`); if (activeSection) activeSection.style.display = 'block'; navLinks.forEach(l => l.classList.remove('active')); link.classList.add('active'); if (section === 'dashboard') refreshAllData(); if (section === 'orders') fetchAllOrders(); if (section === 'delivery') { fetchAllOrders(); generateDeliveryReport(); } if (section === 'customers') fetchCustomers(); } }); }); }
+
+function initFilters() { const searchInput = document.getElementById('searchOrder'); const statusFilter = document.getElementById('filterStatus'); if (searchInput) searchInput.addEventListener('input', (e) => { currentSearch = e.target.value; applyFiltersAndRender(); }); if (statusFilter) statusFilter.addEventListener('change', (e) => { currentFilter = e.target.value; applyFiltersAndRender(); }); }
+
+function initDeliverySearchButtons() { const searchBtn = document.getElementById('searchDeliveryBtn'); const clearBtn = document.getElementById('clearDeliveryBtn'); const searchInput = document.getElementById('searchDelivery'); if (searchBtn) searchBtn.addEventListener('click', filterDeliveryOrders); if (clearBtn) clearBtn.addEventListener('click', clearDeliverySearch); if (searchInput) searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') filterDeliveryOrders(); }); }
+
+document.getElementById('editForm')?.addEventListener('submit', async (e) => { e.preventDefault(); const orderId = document.getElementById('editOrderId').value; const updateData = { weight: parseFloat(document.getElementById('editWeight').value) || null, package_price: parseFloat(document.getElementById('editPackagePrice').value) || null, delivery_charge: parseFloat(document.getElementById('editDeliveryCharge').value) || null, total_price: parseFloat(document.getElementById('editTotalPrice').value) || null, status: document.getElementById('editStatus').value, expected_return_date: document.getElementById('editExpectedReturnDate').value, actual_return_date: document.getElementById('editActualReturnDate').value }; await updateOrder(orderId, updateData); closeEditModal(); });
+
+document.getElementById('editPackagePrice')?.addEventListener('input', calculateEditTotal);
+document.getElementById('editDeliveryCharge')?.addEventListener('input', calculateEditTotal);
+
+document.addEventListener('DOMContentLoaded', () => { if (!checkAdminLogin()) return; initNavigation(); initFilters(); initDeliverySearchButtons(); refreshAllData(); generateDeliveryReport(); setInterval(refreshAllData, 30000); });
+</script>
+</body>
+</html>

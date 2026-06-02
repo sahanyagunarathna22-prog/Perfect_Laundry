@@ -1,0 +1,21 @@
+2026-03-23 13:50:43 - Request received
+Database connected successfully
+Raw input: {"name":"yesara gammudali","email":"yesaragammudali@gmail.com","phone":"0771234567","message":"hi"}
+Processed data - Name: yesara gammudali, Email: yesaragammudali@gmail.com
+Query: INSERT INTO feedback (customer_name, customer_email, phone, message, type, status, created_at) 
+          VALUES ('yesara gammudali', 'yesaragammudali@gmail.com', '0771234567', 'hi', 'inquiry', 'pending', NOW())
+Insert successful
+2026-03-23 13:54:24 - Request received
+Database connected successfully
+Raw input: {"name":"yesara gammudali","email":"yesaragammudali@gmail.com","phone":"0771234567","message":"hiiiiii"}
+Processed data - Name: yesara gammudali, Email: yesaragammudali@gmail.com
+Query: INSERT INTO feedback (customer_name, customer_email, phone, message, type, status, created_at) 
+          VALUES ('yesara gammudali', 'yesaragammudali@gmail.com', '0771234567', 'hiiiiii', 'inquiry', 'pending', NOW())
+Insert successful
+2026-03-24 02:24:14 - Request received
+Database connected successfully
+Raw input: {"name":"yesara gammudali","email":"yesaragammudali@gmail.com","phone":"0771234567","message":"i need helps"}
+Processed data - Name: yesara gammudali, Email: yesaragammudali@gmail.com
+Query: INSERT INTO feedback (customer_name, customer_email, phone, message, type, status, created_at) 
+          VALUES ('yesara gammudali', 'yesaragammudali@gmail.com', '0771234567', 'i need helps', 'inquiry', 'pending', NOW())
+Insert successful

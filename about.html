@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Laundry - About Us</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional about page specific styles */
+        .about-header {
+            padding: 150px 0 60px;
+            text-align: center;
+        }
+        .about-header .section-title {
+            font-size: 3rem;
+        }
+        .story-image {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s;
+        }
+        .story-image:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .value-card {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: all 0.3s;
+        }
+        .value-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.9);
+            box-shadow: var(--shadow-md);
+        }
+        .value-card i {
+            font-size: 2.5rem;
+            background: var(--gradient-green);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .team-card {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: all 0.3s;
+        }
+        .team-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.9);
+        }
+        .team-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--luminous-green);
+            transition: all 0.3s;
+        }
+        .team-card:hover img {
+            transform: scale(1.05);
+            border-width: 4px;
+        }
+        
+        /* Milestone Timeline - NEW */
+        .milestone-section {
+            margin: 80px 0;
+            padding: 60px 0;
+            background: rgba(111,207,151,0.05);
+            border-radius: 50px;
+        }
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--luminous-green), var(--sky-blue-4));
+        }
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+        .timeline-content {
+            width: 45%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.9);
+            transition: all 0.3s;
+        }
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-green);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--luminous-green);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px rgba(111,207,151,0.3);
+        }
+        
+        /* CTA Banner - NEW */
+        .cta-banner {
+            background: linear-gradient(135deg, rgba(26,42,58,0.95), rgba(13,28,42,0.95));
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 50px;
+            text-align: center;
+            margin: 60px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .cta-banner h3 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+        .cta-banner p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient-green);
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(111,207,151,0.4);
+        }
+        
+        /* Counter Animation - NEW */
+        .counter-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-green);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: column;
+                padding-left: 50px;
+            }
+            .timeline-content {
+                width: 100%;
+            }
+            .timeline-dot {
+                left: 20px;
+            }
+            .cta-banner {
+                padding: 30px 20px;
+            }
+            .cta-banner h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+
+    <div class="container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="https://via.placeholder.com/50x50/4CAF50/FFFFFF?text=PL" alt="Perfect Laundry Logo" class="logo-img">
+                    <span class="logo-text">Perfect<span class="logo-highlight">Laundry</span></span>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item"><a href="home.php" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="pricing.php" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="BookOnline.html" class="nav-link">Book Online</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link active">About Us</a></li>
+                    <li class="nav-item"><a href="contact.php" class="nav-link">Contact Us</a></li>
+                </ul>
+                
+                <div class="nav-buttons">
+                    <a href="login.html" class="btn-login"><i class="fas fa-user-circle"></i> Log In</a>
+                    <div class="hamburger" id="hamburger">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- About Header -->
+        <section class="about-header" data-aos="fade-up">
+            <span class="section-subtitle">GET TO KNOW US</span>
+            <h1 class="section-title">We Care For Your <span class="gradient-text">Clothes</span></h1>
+            <p class="section-description" style="max-width: 700px; margin: 0 auto;">
+                Since 2010, Perfect Laundry has been delivering freshness and convenience to thousands of happy customers.
+            </p>
+        </section>
+
+        <!-- Our Story -->
+        <section class="delivery-section" style="background: none; backdrop-filter: none; margin-top: 0;">
+            <div class="delivery-container" style="grid-template-columns: 1fr 1fr; gap: 50px;">
+                <div data-aos="fade-right">
+                    <span class="delivery-badge">OUR STORY</span>
+                    <h2 class="delivery-title">A Passion For <span class="gradient-text">Cleanliness</span></h2>
+                    <p class="delivery-description">
+                        What started as a small family-owned laundry mat has grown into the most trusted laundry delivery service in Tangalle. 
+                        We combine modern technology with old‑fashioned care to give your garments the treatment they deserve.
+                    </p>
+                    <p class="delivery-description">
+                        Every piece of clothing is handled by trained professionals, using eco‑friendly detergents and state‑of‑the‑art equipment. 
+                        Our commitment to quality and punctuality has made us the first choice for busy families and professionals.
+                    </p>
+                    <div class="hero-stats" style="justify-content: flex-start; background: rgba(255,255,255,0.3); border-radius: 20px; padding: 20px;">
+                        <div class="stat-item">
+                            <span class="counter-number" id="yearsCounter">16</span><span class="counter-number">+</span>
+                            <span class="stat-label">Years of Trust</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="counter-number" id="ordersCounter">1000</span><span class="counter-number">K+</span>
+                            <span class="stat-label">Orders Delivered</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="counter-number" id="customersCounter">500</span><span class="counter-number">+</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-image" data-aos="fade-left">
+                    <img src="team (1).jpeg" alt="Our team" style="width:100%; border-radius: 30px;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Milestone Timeline - NEW FEATURE -->
+        <section class="milestone-section" data-aos="fade-up">
+            <div class="section-header">
+                <span class="section-subtitle">OUR JOURNEY</span>
+                <h2 class="section-title">Company <span class="gradient-text">Milestones</span></h2>
+                <p class="section-description">A decade of excellence in laundry care</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2010</div>
+                        <h4>🏠 Founded in Tangalle</h4>
+                        <p>Perfect Laundry started as a small family-owned laundromat with just 2 machines and big dreams.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2015</div>
+                        <h4>🚀 First Expansion</h4>
+                        <p>Opened second location and introduced eco-friendly detergents to our services.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2018</div>
+                        <h4>📱 Online Booking Launch</h4>
+                        <p>Launched our online booking system, making laundry service accessible 24/7.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2022</div>
+                        <h4>🏆 10,000+ Happy Customers</h4>
+                        <p>Reached the milestone of serving over 10,000 satisfied customers across Tangalle.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <h4>⭐ #1 Rated Laundry Service</h4>
+                        <p>Became the highest-rated laundry delivery service in the region.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Values -->
+        <section class="services-section" style="padding-top: 0;">
+            <div class="section-header" data-aos="zoom-in">
+                <span class="section-subtitle">WHY WE DO IT</span>
+                <h2 class="section-title">Our Mission & <span class="gradient-text">Values</span></h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card" data-aos="flip-left" data-aos-delay="100">
+                    <i class="fas fa-heart"></i>
+                    <h3>Customer First</h3>
+                    <p>Your satisfaction is our top priority, from pickup to delivery.</p>
+                </div>
+                <div class="value-card" data-aos="flip-left" data-aos-delay="200">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Eco-Friendly</h3>
+                    <p>We use biodegradable products to protect your clothes and the planet.</p>
+                </div>
+                <div class="value-card" data-aos="flip-left" data-aos-delay="300">
+                    <i class="fas fa-clock"></i>
+                    <h3>Punctuality</h3>
+                    <p>We respect your time – always on time, every time.</p>
+                </div>
+                <div class="value-card" data-aos="flip-left" data-aos-delay="400">
+                    <i class="fas fa-magic"></i>
+                    <h3>Attention to Detail</h3>
+                    <p>Every stain, every fabric – we treat them all with expertise.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="services-section">
+            <div class="section-header" data-aos="zoom-in">
+                <span class="section-subtitle">THE FACES BEHIND THE SERVICE</span>
+                <h2 class="section-title">Meet Our <span class="gradient-text">Team</span></h2>
+                <p class="section-description">Dedicated professionals committed to your laundry care</p>
+            </div>
+            <div class="services-grid">
+                <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="guy1.jpeg" alt="John Doe">
+                    <h3>John Doe</h3>
+                    <p style="color: var(--sky-blue-5);">Founder & CEO</p>
+                    <p>15+ years of experience in textile care. Passionate about quality service.</p>
+                    <div class="social-links" style="justify-content: center; margin-top: 15px;">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="women.jpeg" alt="Jane Smith">
+                    <h3>Jane Smith</h3>
+                    <p style="color: var(--sky-blue-5);">Operations Manager</p>
+                    <p>Ensures every order runs like clockwork. 10 years of logistics experience.</p>
+                    <div class="social-links" style="justify-content: center; margin-top: 15px;">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="guy2.jpeg" alt="Mike Wilson">
+                    <h3>Mike Wilson</h3>
+                    <p style="color: var(--sky-blue-5);">Head of Quality</p>
+                    <p>Expert in stain removal and fabric care. Certified textile specialist.</p>
+                    <div class="social-links" style="justify-content: center; margin-top: 15px;">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner - NEW FEATURE -->
+        <section data-aos="zoom-in">
+            <div class="cta-banner">
+                <h3>Ready for Fresh & Clean Laundry?</h3>
+                <p>Join thousands of happy customers who trust us with their laundry needs</p>
+                <a href="BookOnline.html" class="cta-btn">
+                    <i class="fas fa-calendar-check"></i> Book Your Service Now
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section" data-aos="fade-up">
+                    <div class="footer-logo">
+                        <img src="https://via.placeholder.com/40x40/4CAF50/FFFFFF?text=PL" alt="Perfect Laundry Logo">
+                        <span>PerfectLaundry</span>
+                    </div>
+                    <p class="footer-description">
+                        Revolutionizing laundry services with technology and care. Your clothes deserve the best!
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="100">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="home.php"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="pricing.php"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="BookOnline.html"><i class="fas fa-chevron-right"></i> Book Online</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="contact.php"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="200">
+                    <h4>Our Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="pricing.php"><i class="fas fa-chevron-right"></i> Dry Cleaning</a></li>
+                        <li><a href="pricing.php"><i class="fas fa-chevron-right"></i> Wash & Fold</a></li>
+                        <li><a href="pricing.php"><i class="fas fa-chevron-right"></i> Steam Iron</a></li>
+                        <li><a href="pricing.php"><i class="fas fa-chevron-right"></i> Stain Removal</a></li>
+                        <li><a href="pricing.php"><i class="fas fa-chevron-right"></i> Premium Care</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="300">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123, Main Street, Tangalle</li>
+                        <li><i class="fas fa-phone"></i> +94 77 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@perfectlaundry.lk</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sun: 7:00 AM - 9:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2026 Perfect Laundry. All rights reserved. | Designed by Team Infynet</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+        
+        // Counter Animation Function
+        function animateCounter(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const currentValue = Math.floor(progress * (end - start) + start);
+                element.textContent = currentValue;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // Trigger counters when in viewport
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: "0px"
+        };
+        
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(document.getElementById('yearsCounter'), 0, 14, 2000);
+                    animateCounter(document.getElementById('ordersCounter'), 0, 50, 2000);
+                    animateCounter(document.getElementById('customersCounter'), 0, 15, 2000);
+                    counterObserver.disconnect();
+                }
+            });
+        }, observerOptions);
+        
+        const statsSection = document.querySelector('.hero-stats');
+        if (statsSection) {
+            counterObserver.observe(statsSection);
+        }
+        
+        // Particles background initialization
+        if (typeof particlesJS !== 'undefined') {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: '#6FCF97' },
+                    shape: { type: 'circle' },
+                    opacity: { value: 0.5, random: false },
+                    size: { value: 3, random: true },
+                    line_linked: { enable: true, distance: 150, color: '#6FCF97', opacity: 0.4, width: 1 },
+                    move: { enable: true, speed: 2, direction: 'none', random: false, straight: false, out_mode: 'out' }
+                },
+                interactivity: {
+                    detect_on: 'canvas',
+                    events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' } }
+                },
+                retina_detect: true
+            });
+        }
+        
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
